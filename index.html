@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Triple Z Fitness & Gym — North Nazimabad, Karachi</title>
+<meta name="description" content="North Nazimabad's premier fitness hub. High-class equipment, expert coaching by Osama & team, natural protein shakes, and a community that pushes you to be better. Block N, North Nazimabad, Karachi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- LocalBusiness Schema -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HealthClub",
+  "name": "Triple Z Fitness & Gym",
+  "description": "North Nazimabad's premier fitness hub with high-class equipment, expert coaching, and a natural protein shake bar.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Block N",
+    "addressLocality": "North Nazimabad Town",
+    "addressRegion": "Karachi",
+    "addressCountry": "PK"
+  },
+  "telephone": "+923001087030",
+  "url": "https://triplezfitness.pk",
+  "openingHours": "Mo-Su 05:00-23:00",
+  "amenityFeature": [
+    {"@type": "LocationFeatureSpecification", "name": "High-Class Equipment"},
+    {"@type": "LocationFeatureSpecification", "name": "Personal Training"},
+    {"@type": "LocationFeatureSpecification", "name": "Natural Protein Shake Bar"}
+  ]
+}
+</script>
+
+<style>
+  /* ===== RESET & ROOT ===== */
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --black: #0e0e0e;
+    --carbon: #141414;
+    --dark: #1a1a1a;
+    --panel: #1f1f1f;
+    --border: #2a2a2a;
+    --muted: #555;
+    --text: #ccc;
+    --white: #f5f5f5;
+    --accent: #e8ff00;
+    --accent-dim: #b8cc00;
+    --accent-glow: rgba(232,255,0,0.15);
+    --whatsapp: #25D366;
+    --font-head: 'Bebas Neue', sans-serif;
+    --font-body: 'Montserrat', sans-serif;
+    --ease: cubic-bezier(0.16,1,0.3,1);
+  }
+
+  html { scroll-behavior: smooth; font-size: 16px; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ===== NOISE OVERLAY ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.4;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.1rem 4%;
+    background: rgba(14,14,14,0.85);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s;
+  }
+  .nav-logo {
+    font-family: var(--font-head);
+    font-size: 1.8rem;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .nav-cta {
+    background: var(--accent);
+    color: var(--black) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 2px;
+    font-weight: 800 !important;
+  }
+  .nav-cta:hover { background: var(--accent-dim) !important; color: var(--black) !important; }
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: 0.3s; }
+
+  /* ===== HERO ===== */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 0 4%;
+    background: var(--black);
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 70% 50%, rgba(232,255,0,0.06) 0%, transparent 70%),
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 79px,
+        rgba(255,255,255,0.018) 80px
+      );
+  }
+
+  .hero-bg-accent {
+    position: absolute;
+    bottom: -40px; right: -80px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(232,255,0,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .hero-z-bg {
+    position: absolute;
+    right: -2%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-family: var(--font-head);
+    font-size: 38vw;
+    color: rgba(232,255,0,0.022);
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 860px;
+    padding-top: 80px;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s var(--ease) 0.2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px; height: 2px;
+    background: var(--accent);
+  }
+
+  .hero-title {
+    font-family: var(--font-head);
+    font-size: clamp(3.5rem, 9vw, 8.5rem);
+    line-height: 0.92;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 1.8rem;
+    opacity: 0;
+    animation: fadeUp 0.9s var(--ease) 0.4s forwards;
+  }
+  .hero-title .accent { color: var(--accent); }
+  .hero-title .line-stroke {
+    -webkit-text-stroke: 2px var(--white);
+    color: transparent;
+  }
+
+  .hero-sub {
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: var(--text);
+    line-height: 1.7;
+    max-width: 540px;
+    margin-bottom: 2.8rem;
+    opacity: 0;
+    animation: fadeUp 0.9s var(--ease) 0.6s forwards;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.9s var(--ease) 0.8s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--accent);
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary:hover { background: var(--accent-dim); transform: translateY(-2px); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: transparent;
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 1rem 2rem;
+    text-decoration: none;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 3rem; left: 4%;
+    display: flex;
+    gap: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.9s var(--ease) 1s forwards;
+  }
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: var(--font-head);
+    font-size: 2.8rem;
+    color: var(--white);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--accent); }
+  .stat-label {
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+
+  /* ===== MARQUEE ===== */
+  .marquee-wrap {
+    overflow: hidden;
+    background: var(--accent);
+    padding: 0.8rem 0;
+    border-top: none;
+    border-bottom: none;
+  }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-item {
+    font-family: var(--font-head);
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    color: var(--black);
+    padding: 0 2.5rem;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .marquee-dot { width: 6px; height: 6px; background: var(--black); border-radius: 50%; opacity: 0.5; }
+
+  /* ===== PROTEIN CALLOUT ===== */
+  #protein {
+    padding: 5rem 4%;
+    background: var(--carbon);
+    position: relative;
+    overflow: hidden;
+  }
+  #protein::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  }
+
+  .protein-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .protein-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-glow);
+    border: 1px solid rgba(232,255,0,0.25);
+    color: var(--accent);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+  }
+
+  .section-title {
+    font-family: var(--font-head);
+    font-size: clamp(2.8rem, 5vw, 5rem);
+    color: var(--white);
+    line-height: 0.95;
+    letter-spacing: 1px;
+    margin-bottom: 1.2rem;
+  }
+  .section-title .accent { color: var(--accent); }
+
+  .protein-text p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+  .protein-text p strong { color: var(--white); font-weight: 600; }
+
+  .protein-card {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .protein-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--accent);
+  }
+  .shake-icon {
+    font-size: 3.5rem;
+    margin-bottom: 1.2rem;
+    display: block;
+  }
+  .protein-card h3 {
+    font-family: var(--font-head);
+    font-size: 2rem;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 0.8rem;
+  }
+  .protein-card p {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+  .protein-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .protein-tag {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 0.35rem 0.8rem;
+    border-radius: 2px;
+  }
+  .protein-tag.highlight { border-color: var(--accent); color: var(--accent); }
+
+  /* ===== COMMUNITY ===== */
+  #community {
+    padding: 6rem 4%;
+    background: var(--black);
+    position: relative;
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto 4rem;
+  }
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+  .section-eyebrow::before, .section-eyebrow::after {
+    content: '';
+    display: block;
+    width: 24px; height: 1px;
+    background: var(--accent);
+  }
+  .section-sub {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.7;
+    margin-top: 1rem;
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--border);
+  }
+
+  .pillar-card {
+    background: var(--carbon);
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .pillar-card:hover { background: var(--dark); }
+  .pillar-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 0;
+    background: var(--accent);
+    transition: height 0.3s var(--ease);
+  }
+  .pillar-card:hover::after { height: 3px; }
+
+  .pillar-num {
+    font-family: var(--font-head);
+    font-size: 5rem;
+    color: rgba(232,255,0,0.08);
+    line-height: 1;
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    transition: color 0.3s;
+  }
+  .pillar-card:hover .pillar-num { color: rgba(232,255,0,0.15); }
+
+  .pillar-icon {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    display: block;
+    filter: grayscale(0.3);
+    transition: filter 0.3s, transform 0.3s;
+  }
+  .pillar-card:hover .pillar-icon { filter: none; transform: scale(1.1); }
+
+  .pillar-card h3 {
+    font-family: var(--font-head);
+    font-size: 1.8rem;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 0.8rem;
+  }
+  .pillar-card p {
+    font-size: 0.88rem;
+    line-height: 1.75;
+    color: var(--text);
+  }
+
+  /* ===== COACHES ===== */
+  #coaches {
+    padding: 6rem 4%;
+    background: var(--carbon);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .coaches-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .coach-card {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    position: relative;
+  }
+  .coach-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 100%;
+    background: var(--accent);
+  }
+
+  .coach-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--panel);
+    border: 2px solid var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .coach-name {
+    font-family: var(--font-head);
+    font-size: 2.2rem;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 0.3rem;
+  }
+  .coach-title {
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.2rem;
+  }
+  .coach-bio {
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 1.5rem;
+  }
+
+  .coach-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .cs-item {
+    background: var(--panel);
+    padding: 1rem;
+    border: 1px solid var(--border);
+  }
+  .cs-num {
+    font-family: var(--font-head);
+    font-size: 1.8rem;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .cs-label {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .review-quote {
+    background: var(--panel);
+    border-left: 3px solid var(--accent);
+    padding: 1.2rem 1.5rem;
+    margin-top: 1.2rem;
+    font-size: 0.88rem;
+    line-height: 1.7;
+    color: var(--text);
+    font-style: italic;
+  }
+  .review-author {
+    margin-top: 0.8rem;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .coaches-text .section-eyebrow { justify-content: flex-start; }
+  .coaches-text .section-eyebrow::before { display: none; }
+
+  .coaches-text .section-title { text-align: left; margin-bottom: 1.2rem; }
+
+  .coaches-text p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+  .coaches-text p strong { color: var(--white); }
+
+  .coach-list {
+    margin-top: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .coach-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.2rem;
+    background: var(--dark);
+    border: 1px solid var(--border);
+    transition: border-color 0.2s;
+  }
+  .coach-item:hover { border-color: var(--accent); }
+  .coach-item-icon { font-size: 1.5rem; }
+  .coach-item-text h4 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 2px;
+  }
+  .coach-item-text p {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin: 0;
+    line-height: 1.4;
+  }
+
+  /* ===== MEMBERSHIP FORM ===== */
+  #join {
+    padding: 6rem 4%;
+    background: var(--black);
+    position: relative;
+  }
+  #join::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 4%; right: 4%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+  }
+
+  .join-layout {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .join-info .section-title { text-align: left; margin-bottom: 1.2rem; }
+  .join-info .section-eyebrow { justify-content: flex-start; }
+  .join-info .section-eyebrow::before { display: none; }
+  .join-info p {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--text);
+    margin-bottom: 2rem;
+  }
+
+  .perks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    list-style: none;
+  }
+  .perks-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.85rem;
+    color: var(--text);
+  }
+  .perks-list li::before {
+    content: '✓';
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px; height: 22px;
+    background: var(--accent);
+    color: var(--black);
+    font-size: 0.7rem;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  /* Multi-Step Form */
+  .form-container {
+    background: var(--carbon);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+    position: relative;
+  }
+  .form-container::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-dim));
+  }
+
+  .form-progress {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 2rem;
+  }
+  .progress-step {
+    flex: 1;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    transition: background 0.3s;
+  }
+  .progress-step.active { background: var(--accent); }
+
+  .form-step { display: none; }
+  .form-step.active { display: block; }
+
+  .step-label {
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .step-title {
+    font-family: var(--font-head);
+    font-size: 1.8rem;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .option-btn {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 0.9rem 1rem;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
+  }
+  .option-btn:hover, .option-btn.selected {
+    border-color: var(--accent);
+    background: var(--accent-glow);
+    color: var(--white);
+  }
+  .option-btn .opt-icon { font-size: 1.2rem; }
+
+  .form-input {
+    width: 100%;
+    background: var(--dark);
+    border: 1px solid var(--border);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    padding: 1rem 1.2rem;
+    outline: none;
+    transition: border-color 0.2s;
+    margin-bottom: 1rem;
+  }
+  .form-input:focus { border-color: var(--accent); }
+  .form-input::placeholder { color: var(--muted); }
+
+  .form-nav {
+    display: flex;
+    gap: 0.8rem;
+    margin-top: 1rem;
+  }
+
+  .btn-form-next, .btn-form-back, .btn-form-submit {
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.9rem 1.6rem;
+    cursor: pointer;
+    border: none;
+    transition: 0.2s;
+  }
+  .btn-form-next, .btn-form-submit {
+    background: var(--accent);
+    color: var(--black);
+    flex: 1;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  }
+  .btn-form-next:hover, .btn-form-submit:hover { background: var(--accent-dim); }
+  .btn-form-back {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .btn-form-back:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ===== LOCATION ===== */
+  #location {
+    padding: 5rem 4%;
+    background: var(--carbon);
+  }
+
+  .location-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .location-card {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+  }
+  .location-card h3 {
+    font-family: var(--font-head);
+    font-size: 1.6rem;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 1.5rem;
+  }
+
+  .loc-detail {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+  }
+  .loc-icon {
+    font-size: 1.2rem;
+    padding-top: 2px;
+  }
+  .loc-text label {
+    display: block;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 3px;
+  }
+  .loc-text p {
+    font-size: 0.88rem;
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .loc-text a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .loc-text a:hover { color: var(--accent); }
+
+  .map-placeholder {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    height: 320px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .map-placeholder::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, rgba(255,255,255,0.03) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, rgba(255,255,255,0.03) 40px);
+  }
+  .map-pin { font-size: 3rem; position: relative; z-index: 1; }
+  .map-label {
+    font-family: var(--font-head);
+    font-size: 1.2rem;
+    color: var(--white);
+    letter-spacing: 2px;
+    position: relative; z-index: 1;
+    text-align: center;
+  }
+  .map-sublabel {
+    font-size: 0.72rem;
+    color: var(--muted);
+    position: relative; z-index: 1;
+    text-align: center;
+  }
+  .btn-directions {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: var(--black);
+    font-family: var(--font-body);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.7rem 1.4rem;
+    text-decoration: none;
+    position: relative; z-index: 1;
+    transition: background 0.2s;
+    margin-top: 0.5rem;
+  }
+  .btn-directions:hover { background: var(--accent-dim); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--black);
+    border-top: 1px solid var(--border);
+    padding: 3rem 4% 7rem;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: var(--font-head);
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+  .footer-logo span { color: var(--accent); }
+  .footer-copy {
+    font-size: 0.72rem;
+    color: var(--muted);
+    text-align: center;
+  }
+  .footer-links {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+  }
+  .footer-links a {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--accent); }
+
+  /* ===== STICKY WHATSAPP ===== */
+  .wa-sticky {
+    position: fixed;
+    bottom: 1.5rem; left: 50%;
+    transform: translateX(-50%);
+    z-index: 200;
+    display: none;
+  }
+  .wa-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--whatsapp);
+    color: #fff;
+    text-decoration: none;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 0.95rem 1.8rem;
+    border-radius: 100px;
+    box-shadow: 0 8px 32px rgba(37,211,102,0.4);
+    animation: pulse-wa 2.5s infinite;
+    white-space: nowrap;
+  }
+  .wa-icon { font-size: 1.3rem; }
+
+  /* ===== SUCCESS MODAL ===== */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 300;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+  .modal-overlay.open { opacity: 1; pointer-events: all; }
+  .modal-box {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    padding: 3rem;
+    max-width: 440px;
+    width: 90%;
+    text-align: center;
+    transform: translateY(20px);
+    transition: transform 0.3s var(--ease);
+  }
+  .modal-overlay.open .modal-box { transform: translateY(0); }
+  .modal-icon { font-size: 3.5rem; margin-bottom: 1rem; }
+  .modal-box h2 {
+    font-family: var(--font-head);
+    font-size: 2.2rem;
+    color: var(--white);
+    letter-spacing: 1px;
+    margin-bottom: 0.8rem;
+  }
+  .modal-box p { font-size: 0.9rem; color: var(--text); line-height: 1.7; margin-bottom: 1.5rem; }
+  .modal-close {
+    background: var(--accent);
+    color: var(--black);
+    border: none;
+    font-family: var(--font-body);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.9rem 2rem;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: var(--accent-dim); }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes pulse-wa {
+    0%, 100% { box-shadow: 0 8px 32px rgba(37,211,102,0.4); }
+    50% { box-shadow: 0 8px 48px rgba(37,211,102,0.7); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ===== MOBILE ===== */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 60px; left: 0; right: 0;
+      background: var(--carbon);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem;
+      gap: 1.5rem;
+    }
+    .nav-links.open a { font-size: 0.9rem; }
+    .hero-stats { gap: 1.5rem; }
+    .protein-inner, .coaches-layout, .join-layout, .location-layout {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .options-grid { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; text-align: center; }
+    .wa-sticky { display: block; }
+    footer { padding-bottom: 7rem; }
+  }
+  @media (max-width: 600px) {
+    .hero-stats { flex-wrap: wrap; gap: 1.5rem; bottom: 1.5rem; }
+    .stat-num { font-size: 2rem; }
+    .coach-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== NAV ===== -->
+<nav>
+  <a href="#hero" class="nav-logo">TRIPLE<span>Z</span></a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#protein">Protein Bar</a></li>
+    <li><a href="#community">Facilities</a></li>
+    <li><a href="#coaches">Coaches</a></li>
+    <li><a href="#join">Membership</a></li>
+    <li><a href="#join" class="nav-cta">Join Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-accent"></div>
+  <div class="hero-z-bg">Z</div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Block N, North Nazimabad · Karachi</div>
+    <h1 class="hero-title">
+      REDEFINE<br>
+      YOUR <span class="accent">LIMITS</span><br>
+      <span class="line-stroke">AT TRIPLE Z.</span>
+    </h1>
+    <p class="hero-sub">
+      North Nazimabad's Premier Hub for High-Class Equipment &amp; Community Fitness. 
+      Where every rep counts, every member matters, and results are the only language we speak.
+    </p>
+    <div class="hero-actions">
+      <a href="#join" class="btn-primary">
+        <span>Start Your Journey</span>
+        <span>→</span>
+      </a>
+      <a href="https://wa.me/923001087030" target="_blank" rel="noopener" class="btn-ghost">
+        <span>💬</span>
+        <span>WhatsApp Us</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <div class="stat-num">500<span>+</span></div>
+      <div class="stat-label">Active Members</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">6<span>+</span></div>
+      <div class="stat-label">Years Running</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">18<span>hrs</span></div>
+      <div class="stat-label">Open Daily</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MARQUEE ===== -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <!-- Two identical sets for seamless loop -->
+    <div class="marquee-item">HIGH-CLASS EQUIPMENT <span class="marquee-dot"></span></div>
+    <div class="marquee-item">EXPERT COACHING <span class="marquee-dot"></span></div>
+    <div class="marquee-item">NATURAL PROTEIN SHAKES <span class="marquee-dot"></span></div>
+    <div class="marquee-item">NORTH NAZIMABAD'S FINEST <span class="marquee-dot"></span></div>
+    <div class="marquee-item">RESULTS-DRIVEN TRAINING <span class="marquee-dot"></span></div>
+    <div class="marquee-item">COMMUNITY VIBES <span class="marquee-dot"></span></div>
+    <div class="marquee-item">HIGH-CLASS EQUIPMENT <span class="marquee-dot"></span></div>
+    <div class="marquee-item">EXPERT COACHING <span class="marquee-dot"></span></div>
+    <div class="marquee-item">NATURAL PROTEIN SHAKES <span class="marquee-dot"></span></div>
+    <div class="marquee-item">NORTH NAZIMABAD'S FINEST <span class="marquee-dot"></span></div>
+    <div class="marquee-item">RESULTS-DRIVEN TRAINING <span class="marquee-dot"></span></div>
+    <div class="marquee-item">COMMUNITY VIBES <span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- ===== PROTEIN CALLOUT ===== -->
+<section id="protein">
+  <div class="protein-inner">
+    <div class="protein-text reveal">
+      <div class="protein-badge">⚡ Only at Triple Z</div>
+      <h2 class="section-title">THE <span class="accent">SHAKE</span> THAT CHANGES EVERYTHING</h2>
+      <p>You grind hard in here — <strong>your fuel should be just as real.</strong> While other gyms send you home to figure out post-workout nutrition on your own, Triple Z has its own <strong>in-house natural protein shake bar.</strong></p>
+      <p>No artificial nonsense. No overpriced powder brands. Just <strong>clean, fresh, natural protein blends</strong> prepared right here — so you refuel while the pump is still going, the way your body actually wants it.</p>
+      <p>It's a small thing, but it's the detail our members keep talking about in every review. <strong>That's the Triple Z difference.</strong></p>
+    </div>
+
+    <div class="protein-card reveal reveal-delay-2">
+      <span class="shake-icon">🥤</span>
+      <h3>NATURAL PROTEIN BAR</h3>
+      <p>Fresh post-workout shakes crafted in-house. Clean ingredients, real results — right when your muscles need it most.</p>
+      <div class="protein-tags">
+        <span class="protein-tag highlight">Natural Ingredients</span>
+        <span class="protein-tag highlight">In-House Made</span>
+        <span class="protein-tag">Post-Workout Fuel</span>
+        <span class="protein-tag">High Protein</span>
+        <span class="protein-tag">Zero Artificial</span>
+        <span class="protein-tag">Freshly Prepared</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COMMUNITY PILLARS ===== -->
+<section id="community">
+  <div class="section-header reveal">
+    <div class="section-eyebrow">Why Triple Z</div>
+    <h2 class="section-title">BUILT FOR <span class="accent">RESULTS.</span><br>MADE FOR PEOPLE.</h2>
+    <p class="section-sub">Three pillars that make Triple Z North Nazimabad's most talked-about gym — not by accident, but by design.</p>
+  </div>
+
+  <div class="pillars-grid">
+    <div class="pillar-card reveal">
+      <div class="pillar-num">01</div>
+      <span class="pillar-icon">🏋️</span>
+      <h3>HIGH-CLASS EQUIPMENT</h3>
+      <p>Every machine, every rack, every cable station is maintained to a standard you'd expect from a premium gym. From beginner-friendly machines to serious powerlifting setups — it's all here, all working, all waiting for you. No broken equipment. No excuses.</p>
+    </div>
+    <div class="pillar-card reveal reveal-delay-1">
+      <div class="pillar-num">02</div>
+      <span class="pillar-icon">🔥</span>
+      <h3>MOTIVATIONAL ENVIRONMENT</h3>
+      <p>The energy inside Triple Z is different. The music hits right, the lighting keeps you focused, and there's a palpable sense that everyone around you is working toward something real. You don't just come here to lift — you come here to level up mentally too.</p>
+    </div>
+    <div class="pillar-card reveal reveal-delay-2">
+      <div class="pillar-num">03</div>
+      <span class="pillar-icon">🤝</span>
+      <h3>COMMUNITY VIBES</h3>
+      <p>In North Nazimabad, Triple Z is more than a gym — it's a neighbourhood movement. Regulars look out for each other. New members get welcomed in. Whether you're a student, a working professional, or a seasoned athlete, you fit here. That's not marketing — that's just the culture.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== COACHES ===== -->
+<section id="coaches">
+  <div class="coaches-layout">
+    <div class="coach-card reveal">
+      <div class="coach-avatar">💪</div>
+      <div class="coach-name">OSAMA</div>
+      <div class="coach-title">Head Coach · Certified Personal Trainer</div>
+      <p class="coach-bio">Osama isn't just well-known in North Nazimabad — he's the reason many of our members joined in the first place. His coaching style cuts through the noise: no hype, no shortcuts, just a deep understanding of how your body works and exactly what you need to do to transform it. Members routinely call him the best trainer in the area.</p>
+
+      <div class="coach-stats">
+        <div class="cs-item">
+          <div class="cs-num">300+</div>
+          <div class="cs-label">Members Coached</div>
+        </div>
+        <div class="cs-item">
+          <div class="cs-num">5★</div>
+          <div class="cs-label">Avg. Member Rating</div>
+        </div>
+        <div class="cs-item">
+          <div class="cs-num">7+</div>
+          <div class="cs-label">Yrs Experience</div>
+        </div>
+        <div class="cs-item">
+          <div class="cs-num">100%</div>
+          <div class="cs-label">Dedication</div>
+        </div>
+      </div>
+
+      <div class="review-quote">
+        "Osama bhai is genuinely the best trainer in this whole area. He noticed a form issue in my very first session that I'd been doing wrong for months. Results came within weeks."
+        <div class="review-author">— Faizan A., Member since 2022</div>
+      </div>
+    </div>
+
+    <div class="coaches-text reveal reveal-delay-1">
+      <div class="section-eyebrow">Expert Coaching</div>
+      <h2 class="section-title">COACHES WHO <span class="accent">ACTUALLY</span> KNOW THEIR CRAFT.</h2>
+      <p>At most gyms, trainers give you a plan on day one and leave you to it. <strong>At Triple Z, coaching is a conversation.</strong> Our team — led by Osama — tracks your progress, adjusts your programming when it stops working, and pushes you on the days you'd rather go easy.</p>
+      <p>They've trained students who became athletes, office workers who lost 20kg, and seasoned lifters who finally broke their plateaus. <strong>That range is what makes them extraordinary.</strong></p>
+
+      <div class="coach-list">
+        <div class="coach-item">
+          <div class="coach-item-icon">🎯</div>
+          <div class="coach-item-text">
+            <h4>Custom Training Programs</h4>
+            <p>Built around your goals, schedule, and fitness level — not a template.</p>
+          </div>
+        </div>
+        <div class="coach-item">
+          <div class="coach-item-icon">📊</div>
+          <div class="coach-item-text">
+            <h4>Progress Tracking</h4>
+            <p>Your coach stays accountable — and makes sure you stay accountable too.</p>
+          </div>
+        </div>
+        <div class="coach-item">
+          <div class="coach-item-icon">🥗</div>
+          <div class="coach-item-text">
+            <h4>Nutrition Guidance</h4>
+            <p>Real advice that works with Karachi's food culture — not against it.</p>
+          </div>
+        </div>
+        <div class="coach-item">
+          <div class="coach-item-icon">🌅</div>
+          <div class="coach-item-text">
+            <h4>Morning & Evening Sessions</h4>
+            <p>Coaching slots available early morning and post-work hours, both.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== JOIN FORM ===== -->
+<section id="join">
+  <div class="join-layout">
+    <div class="join-info reveal">
+      <div class="section-eyebrow">Become a Member</div>
+      <h2 class="section-title">YOUR FIRST <span class="accent">REP</span> STARTS HERE.</h2>
+      <p>Fill in the quick 3-step form and we'll reach out on WhatsApp to get you started. No complicated sign-ups, no hidden fees — just straight talk and a gym that's ready for you.</p>
+      <ul class="perks-list">
+        <li>Free initial fitness assessment with Osama's team</li>
+        <li>Flexible membership plans for students &amp; professionals</li>
+        <li>Access to natural protein bar from day one</li>
+        <li>Morning &amp; evening timing options available</li>
+        <li>No lock-in contracts — stay because you love it</li>
+      </ul>
+    </div>
+
+    <div class="form-container reveal reveal-delay-2">
+      <div class="form-progress">
+        <div class="progress-step active" id="p1"></div>
+        <div class="progress-step" id="p2"></div>
+        <div class="progress-step" id="p3"></div>
+      </div>
+
+      <!-- Step 1: Goals -->
+      <div class="form-step active" id="step1">
+        <div class="step-label">Step 1 of 3</div>
+        <div class="step-title">WHAT'S YOUR GOAL?</div>
+        <div class="options-grid">
+          <button class="option-btn" data-step="goal" data-val="Weight Loss" onclick="selectOption(this)">
+            <span class="opt-icon">🔥</span> Weight Loss
+          </button>
+          <button class="option-btn" data-step="goal" data-val="Build Muscle" onclick="selectOption(this)">
+            <span class="opt-icon">💪</span> Build Muscle
+          </button>
+          <button class="option-btn" data-step="goal" data-val="General Fitness" onclick="selectOption(this)">
+            <span class="opt-icon">⚡</span> General Fitness
+          </button>
+          <button class="option-btn" data-step="goal" data-val="Strength & Power" onclick="selectOption(this)">
+            <span class="opt-icon">🏆</span> Strength & Power
+          </button>
+        </div>
+        <div class="form-nav">
+          <button class="btn-form-next" onclick="nextStep(1)">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Time -->
+      <div class="form-step" id="step2">
+        <div class="step-label">Step 2 of 3</div>
+        <div class="step-title">BEST TIME TO TRAIN?</div>
+        <div class="options-grid">
+          <button class="option-btn" data-step="time" data-val="Early Morning (5–9am)" onclick="selectOption(this)">
+            <span class="opt-icon">🌅</span> Early Morning
+          </button>
+          <button class="option-btn" data-step="time" data-val="Midday (10am–2pm)" onclick="selectOption(this)">
+            <span class="opt-icon">☀️</span> Midday
+          </button>
+          <button class="option-btn" data-step="time" data-val="Evening (4–8pm)" onclick="selectOption(this)">
+            <span class="opt-icon">🌆</span> Evening
+          </button>
+          <button class="option-btn" data-step="time" data-val="Late Night (8–11pm)" onclick="selectOption(this)">
+            <span class="opt-icon">🌙</span> Late Night
+          </button>
+        </div>
+        <div class="form-nav">
+          <button class="btn-form-back" onclick="prevStep(2)">← Back</button>
+          <button class="btn-form-next" onclick="nextStep(2)">Next Step →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Phone -->
+      <div class="form-step" id="step3">
+        <div class="step-label">Step 3 of 3</div>
+        <div class="step-title">LAST STEP — ALMOST THERE!</div>
+        <input type="text" class="form-input" id="nameInput" placeholder="Your Name" autocomplete="name">
+        <input type="tel" class="form-input" id="phoneInput" placeholder="Your WhatsApp Number (e.g. 03XX-XXXXXXX)" autocomplete="tel">
+        <div class="form-nav">
+          <button class="btn-form-back" onclick="prevStep(3)">← Back</button>
+          <button class="btn-form-submit" onclick="submitForm()">🚀 Send My Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== LOCATION ===== -->
+<section id="location">
+  <div class="location-layout">
+    <div>
+      <div class="section-eyebrow reveal" style="justify-content:flex-start;">
+        <span style="width:0"></span>Find Us
+      </div>
+      <h2 class="section-title reveal" style="text-align:left; margin-bottom:2rem;">WE'RE IN THE <span class="accent">HEART</span> OF NORTH NAZ.</h2>
+      <div class="location-card reveal">
+        <h3>TRIPLE Z FITNESS & GYM</h3>
+        <div class="loc-detail">
+          <div class="loc-icon">📍</div>
+          <div class="loc-text">
+            <label>Address</label>
+            <p>Block N, North Nazimabad Town<br>Karachi, Pakistan</p>
+          </div>
+        </div>
+        <div class="loc-detail">
+          <div class="loc-icon">📞</div>
+          <div class="loc-text">
+            <label>Phone / WhatsApp</label>
+            <p><a href="tel:+923001087030">+92 300 1087030</a></p>
+          </div>
+        </div>
+        <div class="loc-detail">
+          <div class="loc-icon">🕐</div>
+          <div class="loc-text">
+            <label>Opening Hours</label>
+            <p>Saturday – Thursday: 5:00 AM – 11:00 PM<br>Friday: 6:00 AM – 11:00 PM</p>
+          </div>
+        </div>
+        <div class="loc-detail">
+          <div class="loc-icon">💬</div>
+          <div class="loc-text">
+            <label>Quickest Response</label>
+            <p><a href="https://wa.me/923001087030" target="_blank" rel="noopener">Message us on WhatsApp →</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map-placeholder reveal reveal-delay-1">
+      <div class="map-pin">📍</div>
+      <div class="map-label">BLOCK N, NORTH NAZIMABAD</div>
+      <div class="map-sublabel">Karachi, Pakistan</div>
+      <a href="https://maps.google.com/?q=North+Nazimabad+Block+N+Karachi" target="_blank" rel="noopener" class="btn-directions">
+        🗺 Get Directions
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">TRIPLE<span>Z</span></div>
+    <p class="footer-copy">© 2025 Triple Z Fitness & Gym · Block N, North Nazimabad, Karachi · All Rights Reserved</p>
+    <ul class="footer-links">
+      <li><a href="#community">Facilities</a></li>
+      <li><a href="#coaches">Coaches</a></li>
+      <li><a href="#join">Join</a></li>
+      <li><a href="https://wa.me/923001087030" target="_blank" rel="noopener">WhatsApp</a></li>
+    </ul>
+  </div>
+</footer>
+
+<!-- ===== STICKY WHATSAPP ===== -->
+<div class="wa-sticky">
+  <a href="https://wa.me/923001087030?text=Hello%20Triple%20Z!%20I%20want%20to%20start%20my%20fitness%20journey%20%F0%9F%92%AA" 
+     target="_blank" rel="noopener" class="wa-btn">
+    <span class="wa-icon">💬</span>
+    Start Your Journey
+  </a>
+</div>
+
+<!-- ===== SUCCESS MODAL ===== -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal-box">
+    <div class="modal-icon">🎉</div>
+    <h2>YOU'RE IN!</h2>
+    <p>Thanks for reaching out. The Triple Z team will message you on WhatsApp within a few hours to sort out your membership and first session. Get ready — it starts now.</p>
+    <button class="modal-close" onclick="closeModal()">Let's Go! 💪</button>
+  </div>
+</div>
+
+<script>
+  // ===== HAMBURGER =====
+  const ham = document.getElementById('hamburger');
+  const navLinks = document.getElementById('navLinks');
+  ham.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // ===== SCROLL REVEAL =====
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ===== MULTI-STEP FORM =====
+  const formData = { goal: '', time: '', name: '', phone: '' };
+  let currentStep = 1;
+
+  function selectOption(btn) {
+    const step = btn.dataset.step;
+    const val = btn.dataset.val;
+    formData[step] = val;
+    document.querySelectorAll(`[data-step="${step}"]`).forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  function nextStep(from) {
+    if (from === 1 && !formData.goal) { alert('Please pick a goal to continue.'); return; }
+    if (from === 2 && !formData.time) { alert('Please pick a preferred time.'); return; }
+    document.getElementById(`step${from}`).classList.remove('active');
+    document.getElementById(`step${from + 1}`).classList.add('active');
+    document.getElementById(`p${from}`).classList.add('active');
+    document.getElementById(`p${from + 1}`).classList.add('active');
+    currentStep = from + 1;
+  }
+
+  function prevStep(from) {
+    document.getElementById(`step${from}`).classList.remove('active');
+    document.getElementById(`step${from - 1}`).classList.add('active');
+    document.getElementById(`p${from}`).classList.remove('active');
+    currentStep = from - 1;
+  }
+
+  function submitForm() {
+    formData.name = document.getElementById('nameInput').value.trim();
+    formData.phone = document.getElementById('phoneInput').value.trim();
+    if (!formData.name) { alert('Please enter your name.'); return; }
+    if (!formData.phone) { alert('Please enter your WhatsApp number.'); return; }
+
+    const msg = encodeURIComponent(
+      `Hello Triple Z! 🙌\n\nI'd like to join the gym.\n\n👤 Name: ${formData.name}\n🎯 Goal: ${formData.goal}\n⏰ Preferred Time: ${formData.time}\n📱 Number: ${formData.phone}\n\nPlease get in touch!`
+    );
+    window.open(`https://wa.me/923001087030?text=${msg}`, '_blank');
+    document.getElementById('successModal').classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('successModal').classList.remove('open');
+  }
+
+  // ===== NAV SCROLL =====
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.background = window.scrollY > 60 ? 'rgba(14,14,14,0.97)' : 'rgba(14,14,14,0.85)';
+  }, { passive: true });
+
+  // ===== CLOSE MODAL ON OVERLAY CLICK =====
+  document.getElementById('successModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+</script>
+</body>
+</html>
